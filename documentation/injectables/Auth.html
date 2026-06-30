@@ -1,0 +1,2274 @@
+<!doctype html>
+<html class="no-js" lang="">
+    <head>
+        <meta charset="utf-8">
+        <meta http-equiv="x-ua-compatible" content="ie=edge">
+        <title>rotten-apple-angular documentation</title>
+        <meta name="description" content="">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+
+        <link rel="icon" type="image/x-icon" href="../images/favicon.ico">
+	   <link rel="stylesheet" href="../styles/style.css">
+        <link rel="stylesheet" href="../styles/dark.css">
+    </head>
+    <body>
+          <script>
+               // Blocking script to avoid flickering dark mode
+               // Dark mode toggle button
+               var useDark = window.matchMedia('(prefers-color-scheme: dark)');
+               var darkModeState = useDark.matches;
+               var $darkModeToggleSwitchers = document.querySelectorAll('.dark-mode-switch input');
+               var $darkModeToggles = document.querySelectorAll('.dark-mode-switch');
+               var darkModeStateLocal = localStorage.getItem('compodoc_darkmode-state');
+
+               function checkToggle(check) {
+                    for (var i = 0; i < $darkModeToggleSwitchers.length; i++) {
+                         $darkModeToggleSwitchers[i].checked = check;
+                    }
+               }
+
+               function toggleDarkMode(state) {
+                    if (window.localStorage) {
+                         localStorage.setItem('compodoc_darkmode-state', state);
+                    }
+
+                    checkToggle(state);
+
+                    const hasClass = document.body.classList.contains('dark');
+
+                    if (state) {
+                         for (var i = 0; i < $darkModeToggles.length; i++) {
+                              $darkModeToggles[i].classList.add('dark');
+                         }
+                         if (!hasClass) {
+                              document.body.classList.add('dark');
+                         }
+                    } else {
+                         for (var i = 0; i < $darkModeToggles.length; i++) {
+                              $darkModeToggles[i].classList.remove('dark');
+                         }
+                         if (hasClass) {
+                              document.body.classList.remove('dark');
+                         }
+                    }
+               }
+
+               useDark.addEventListener('change', function (evt) {
+                    toggleDarkMode(evt.matches);
+               });
+               if (darkModeStateLocal) {
+                    darkModeState = darkModeStateLocal === 'true';
+               }
+               toggleDarkMode(darkModeState);
+          </script>
+          <script>
+              // --- Iframe navigation tracking for Template Playground ---
+              function sendCurrentUrlToParent() {
+                  if (window.parent && window.parent !== window) {
+                      window.parent.postMessage({
+                          type: 'compodoc-iframe-navigate',
+                          url: window.location.pathname + window.location.hash
+                      }, '*');
+                  }
+              }
+              window.addEventListener('hashchange', sendCurrentUrlToParent, false);
+              window.addEventListener('popstate', sendCurrentUrlToParent, false);
+              window.addEventListener('DOMContentLoaded', sendCurrentUrlToParent, false);
+          </script>
+
+        <div class="navbar navbar-default navbar-fixed-top d-md-none p-0">
+               <div class="d-flex">
+                    <a href="../" class="navbar-brand">rotten-apple-angular documentation</a>
+                    <button type="button" class="btn btn-default btn-menu ion-ios-menu" id="btn-menu"></button>
+               </div>
+        </div>
+
+        <div class="xs-menu menu" id="mobile-menu">
+                <div id="book-search-input" role="search"><input type="text" placeholder="Type to search"></div>            <compodoc-menu></compodoc-menu>
+        </div>
+
+        <div class="container-fluid main">
+           <div class="row main">
+               <div class="d-none d-md-block menu">
+                   <compodoc-menu mode="normal"></compodoc-menu>
+               </div>
+               <!-- START CONTENT -->
+               <div class="content injectable">
+                   <div class="content-data">
+
+
+
+
+
+
+
+
+
+
+
+
+<ol class="breadcrumb">
+  <li class="breadcrumb-item">Injectables</li>
+  <li class="breadcrumb-item" >Auth</li>
+</ol>
+
+<ul class="nav nav-tabs" role="tablist">
+        <li class="nav-item">
+            <a href="#info" 
+                class="nav-link"
+                class="nav-link active"
+                role="tab" id="info-tab" data-bs-toggle="tab" data-link="info">Info</a>
+        </li>
+        <li class="nav-item">
+            <a href="#source" 
+                class="nav-link"
+                
+                role="tab" id="source-tab" data-bs-toggle="tab" data-link="source">Source</a>
+        </li>
+</ul>
+
+<div class="tab-content">
+    <div class="tab-pane fade active in" id="info">
+        <p class="comment">
+            <h3>File</h3>
+        </p>
+        <p class="comment">
+            <code>src/app/services/auth.ts</code>
+        </p>
+
+
+            <p class="comment">
+                <h3>Description</h3>
+            </p>
+            <p class="comment">
+                <p>Servicios de autenticación.</p>
+
+            </p>
+
+
+
+            <section data-compodoc="block-index">
+    <h3 id="index">Index</h3>
+    <table class="table table-sm table-bordered index-table">
+        <tbody>
+                <tr>
+                    <td class="col-md-4">
+                        <h6><b>Properties</b></h6>
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <ul class="index-list">
+                            <li>
+                                <a href="#usuarioActual$" >usuarioActual$</a>
+                            </li>
+                            <li>
+                                    <span class="modifier">Private</span>
+                                <a href="#usuarioActualSubject" >usuarioActualSubject</a>
+                            </li>
+                            <li>
+                                    <span class="modifier">Private</span>
+                                <a href="#usuarios" >usuarios</a>
+                            </li>
+                            <li>
+                                    <span class="modifier">Private</span>
+                                <a href="#usuarios_vip" >usuarios_vip</a>
+                            </li>
+                        </ul>
+                    </td>
+                </tr>
+
+                <tr>
+                    <td class="col-md-4">
+                        <h6><b>Methods</b></h6>
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <ul class="index-list">
+                            <li>
+                                <a href="#actualizarUsuario" >actualizarUsuario</a>
+                            </li>
+                            <li>
+                                <a href="#actualizarUsuarioVip" >actualizarUsuarioVip</a>
+                            </li>
+                            <li>
+                                    <span class="modifier">Private</span>
+                                <a href="#cargarSesion" >cargarSesion</a>
+                            </li>
+                            <li>
+                                    <span class="modifier">Private</span>
+                                <a href="#cargarUsuarios" >cargarUsuarios</a>
+                            </li>
+                            <li>
+                                    <span class="modifier">Private</span>
+                                <a href="#cargarUsuariosVip" >cargarUsuariosVip</a>
+                            </li>
+                            <li>
+                                    <span class="modifier">Private</span>
+                                <a href="#esUsuarioVip" >esUsuarioVip</a>
+                            </li>
+                            <li>
+                                <a href="#guardarSesion" >guardarSesion</a>
+                            </li>
+                            <li>
+                                    <span class="modifier">Private</span>
+                                <a href="#guardarUsuarios" >guardarUsuarios</a>
+                            </li>
+                            <li>
+                                    <span class="modifier">Private</span>
+                                <a href="#guardarUsuariosVip" >guardarUsuariosVip</a>
+                            </li>
+                            <li>
+                                <a href="#login" >login</a>
+                            </li>
+                            <li>
+                                <a href="#logout" >logout</a>
+                            </li>
+                            <li>
+                                <a href="#obtenerUsuarioId" >obtenerUsuarioId</a>
+                            </li>
+                            <li>
+                                <a href="#obtenerUsuarios" >obtenerUsuarios</a>
+                            </li>
+                            <li>
+                                <a href="#registrar" >registrar</a>
+                            </li>
+                            <li>
+                                <a href="#registrar_vip" >registrar_vip</a>
+                            </li>
+                        </ul>
+                    </td>
+                </tr>
+
+
+
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <h6><b>Accessors</b></h6>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td class="col-md-4">
+                            <ul class="index-list">
+                                <li>
+                                    <a href="#usuarioActual" >usuarioActual</a>
+                                </li>
+                                <li>
+                                    <a href="#logueado" >logueado</a>
+                                </li>
+                                <li>
+                                    <a href="#esVip" >esVip</a>
+                                </li>
+                            </ul>
+                        </td>
+                    </tr>
+        </tbody>
+    </table>
+</section>
+
+
+            <section data-compodoc="block-methods">
+    
+    <h3 id="methods">
+        Methods
+    </h3>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="actualizarUsuario"></a>
+                    <span class="name">
+                        <span ><b>actualizarUsuario</b></span>
+                        <a href="#actualizarUsuario"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>actualizarUsuario(id: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank">string</a>, nombre: string | null, usuario: string | null, correo: string | null, pass: string | null, fecha_nacimiento: string | null, direccion: string | null, rol: string | null)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="278"
+                                    class="link-to-prism">src/app/services/auth.ts:278</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Permite acualizar los datos de un usuario.</p>
+<ul>
+<li>estado: 0 error | 1 correcto.</li>
+<li>respuesta: mensaje.</li>
+</ul>
+</div>
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                                <td>Description</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>id</td>
+                                            <td>
+                                                            <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                            <td>
+                                                    <p>ID del usuario. Obligatorio.</p>
+
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                                <td>nombre</td>
+                                            <td>
+                                                        <code>string | null</code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                            <td>
+                                                    <p>Nombre del usuario. Opcional.</p>
+
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                                <td>usuario</td>
+                                            <td>
+                                                        <code>string | null</code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                            <td>
+                                                    <p>Usuario del usario. Opcional.</p>
+
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                                <td>correo</td>
+                                            <td>
+                                                        <code>string | null</code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                            <td>
+                                                    <p>Correo electrónico del usuario. Opcional.</p>
+
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                                <td>pass</td>
+                                            <td>
+                                                        <code>string | null</code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                            <td>
+                                                    <p>Contraseña del usuario. Opcional.</p>
+
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                                <td>fecha_nacimiento</td>
+                                            <td>
+                                                        <code>string | null</code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                            <td>
+                                                    <p>Fecha de nacimiento del usuario. Opcional.</p>
+
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                                <td>direccion</td>
+                                            <td>
+                                                        <code>string | null</code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                            <td>
+                                                    <p>Dirección del usuario. Opcional.</p>
+
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                                <td>rol</td>
+                                            <td>
+                                                        <code>string | null</code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                            <td>
+                                                    <p>Rol para el usuario. Opcional.</p>
+
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>    <code>literal type</code>
+
+                        </div>
+                            <div class="io-description">
+                                <p>Objeto con estado y respuesta.</p>
+<ul>
+<li>estado: 0 error | 1 correcto.</li>
+<li>respuesta: mensaje.</li>
+</ul>
+
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="actualizarUsuarioVip"></a>
+                    <span class="name">
+                        <span ><b>actualizarUsuarioVip</b></span>
+                        <a href="#actualizarUsuarioVip"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>actualizarUsuarioVip(usuario_id: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank">string</a>, tarjeta: number | null, fecha_inicio: Date | null, fecha_termino: Date | null)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="417"
+                                    class="link-to-prism">src/app/services/auth.ts:417</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Permite actualizar los datos de un usuario VIP en el local storage de usuarios_vip.</p>
+<ul>
+<li>estado: 0 error | 1 correcto.</li>
+<li>respuesta: mensaje.</li>
+</ul>
+</div>
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                                <td>Description</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>usuario_id</td>
+                                            <td>
+                                                            <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                            <td>
+                                                    <p>ID del usuario. Obligatorio.</p>
+
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                                <td>tarjeta</td>
+                                            <td>
+                                                        <code>number | null</code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                            <td>
+                                                    <p>Número de tarjeta. Opcional.</p>
+
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                                <td>fecha_inicio</td>
+                                            <td>
+                                                        <code>Date | null</code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                            <td>
+                                                    <p>Fecha de inicio de la suscripción VIP. Opcional.</p>
+
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                                <td>fecha_termino</td>
+                                            <td>
+                                                        <code>Date | null</code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                            <td>
+                                                    <p>Fecha de término de la suscripcipon VIP. Opcional.</p>
+
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>    <code>literal type</code>
+
+                        </div>
+                            <div class="io-description">
+                                <p>Objeto con estado y respuesta.</p>
+<ul>
+<li>estado: 0 error | 1 correcto.</li>
+<li>respuesta: mensaje.</li>
+</ul>
+
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="cargarSesion"></a>
+                    <span class="name">
+                            <span class="modifier">Private</span>
+                        <span ><b>cargarSesion</b></span>
+                        <a href="#cargarSesion"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+                        <span class="modifier-icon icon ion-ios-reset"></span>
+                    <code>cargarSesion()</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="197"
+                                    class="link-to-prism">src/app/services/auth.ts:197</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="../interfaces/Usuario.html" target="_self" >Usuario | null</a></code>
+
+                        </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="cargarUsuarios"></a>
+                    <span class="name">
+                            <span class="modifier">Private</span>
+                        <span ><b>cargarUsuarios</b></span>
+                        <a href="#cargarUsuarios"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+                        <span class="modifier-icon icon ion-ios-reset"></span>
+                    <code>cargarUsuarios()</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="222"
+                                    class="link-to-prism">src/app/services/auth.ts:222</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="../interfaces/Usuario.html" target="_self" >Usuario[]</a></code>
+
+                        </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="cargarUsuariosVip"></a>
+                    <span class="name">
+                            <span class="modifier">Private</span>
+                        <span ><b>cargarUsuariosVip</b></span>
+                        <a href="#cargarUsuariosVip"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+                        <span class="modifier-icon icon ion-ios-reset"></span>
+                    <code>cargarUsuariosVip()</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="238"
+                                    class="link-to-prism">src/app/services/auth.ts:238</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+
+                        <div class="io-description">
+                            <b>Returns : </b>    <code>UsuarioVip[]</code>
+
+                        </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="esUsuarioVip"></a>
+                    <span class="name">
+                            <span class="modifier">Private</span>
+                        <span ><b>esUsuarioVip</b></span>
+                        <a href="#esUsuarioVip"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+                        <span class="modifier-icon icon ion-ios-reset"></span>
+                    <code>esUsuarioVip(usuario_id: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank">string</a>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="169"
+                                    class="link-to-prism">src/app/services/auth.ts:169</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Retorna un bool que indica si el usuario es VIP o no.
+Revisa si existe en usuarios_vip y su fecha de término.</p>
+</div>
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                                <td>Description</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>usuario_id</td>
+                                            <td>
+                                                            <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                            <td>
+                                                    <p>ID del usuario.</p>
+
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/boolean" target="_blank" >boolean</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                <p>boolean que indica si es o no un usuario VIP.</p>
+
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="guardarSesion"></a>
+                    <span class="name">
+                        <span ><b>guardarSesion</b></span>
+                        <a href="#guardarSesion"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>guardarSesion(usuario: <a href="../interfaces/Usuario.html" target="_self">Usuario</a>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="217"
+                                    class="link-to-prism">src/app/services/auth.ts:217</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Guarda un objeto usuario en el session storage.</p>
+</div>
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                                <td>Description</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>usuario</td>
+                                            <td>
+                                                            <code><a href="../interfaces/Usuario.html" target="_self" >Usuario</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                            <td>
+                                                    <p>Objeto usuario.</p>
+
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="guardarUsuarios"></a>
+                    <span class="name">
+                            <span class="modifier">Private</span>
+                        <span ><b>guardarUsuarios</b></span>
+                        <a href="#guardarUsuarios"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+                        <span class="modifier-icon icon ion-ios-reset"></span>
+                    <code>guardarUsuarios()</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="254"
+                                    class="link-to-prism">src/app/services/auth.ts:254</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="guardarUsuariosVip"></a>
+                    <span class="name">
+                            <span class="modifier">Private</span>
+                        <span ><b>guardarUsuariosVip</b></span>
+                        <a href="#guardarUsuariosVip"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+                        <span class="modifier-icon icon ion-ios-reset"></span>
+                    <code>guardarUsuariosVip()</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="258"
+                                    class="link-to-prism">src/app/services/auth.ts:258</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="login"></a>
+                    <span class="name">
+                        <span ><b>login</b></span>
+                        <a href="#login"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>login(correo: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank">string</a>, pass: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank">string</a>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="123"
+                                    class="link-to-prism">src/app/services/auth.ts:123</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Guarda una sesión para el usuario siempre y cuando el correo y la contraseña coincidan con los datos del usuario.
+Actualiza el rol del usuario si corresponde.</p>
+<ul>
+<li>estado: 0 error | 1 correcto.</li>
+<li>respuesta: mensaje.</li>
+</ul>
+</div>
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                                <td>Description</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>correo</td>
+                                            <td>
+                                                            <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                            <td>
+                                                    <p>Correo electrónico del usuario.</p>
+
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                                <td>pass</td>
+                                            <td>
+                                                            <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                            <td>
+                                                    <p>Contraseña del usuario.</p>
+
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>    <code>literal type</code>
+
+                        </div>
+                            <div class="io-description">
+                                <p>Objeto con estado y respuesta.</p>
+<ul>
+<li>estado: 0 error | 1 correcto.</li>
+<li>respuesta: mensaje.</li>
+</ul>
+
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="logout"></a>
+                    <span class="name">
+                        <span ><b>logout</b></span>
+                        <a href="#logout"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>logout()</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="192"
+                                    class="link-to-prism">src/app/services/auth.ts:192</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Elimina sesión del session storage.</p>
+</div>
+
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="obtenerUsuarioId"></a>
+                    <span class="name">
+                        <span ><b>obtenerUsuarioId</b></span>
+                        <a href="#obtenerUsuarioId"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>obtenerUsuarioId(correo: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank">string</a>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="454"
+                                    class="link-to-prism">src/app/services/auth.ts:454</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Premite obtener el ID de un usuario por su correo.</p>
+</div>
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                                <td>Description</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>correo</td>
+                                            <td>
+                                                            <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                            <td>
+                                                    <p>Correo electrónico del usuario.</p>
+
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>    <code>string | null</code>
+
+                        </div>
+                            <div class="io-description">
+                                <p>ID del usuario, puede ser nulo.</p>
+
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="obtenerUsuarios"></a>
+                    <span class="name">
+                        <span ><b>obtenerUsuarios</b></span>
+                        <a href="#obtenerUsuarios"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>obtenerUsuarios()</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="42"
+                                    class="link-to-prism">src/app/services/auth.ts:42</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="../interfaces/Usuario.html" target="_self" >Usuario[]</a></code>
+
+                        </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="registrar"></a>
+                    <span class="name">
+                        <span ><b>registrar</b></span>
+                        <a href="#registrar"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>registrar(nombre: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank">string</a>, usuario: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank">string</a>, correo: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank">string</a>, pass: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank">string</a>, re_pass: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank">string</a>, fecha_nacimiento: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank">string</a>, direccion: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank">string</a>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="61"
+                                    class="link-to-prism">src/app/services/auth.ts:61</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Crea un nuevo usuario. Rol BÁSICO por defecto.</p>
+<ul>
+<li>estado: 0 error | 1 correcto.</li>
+<li>respuesta: mensaje.</li>
+</ul>
+</div>
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                                <td>Description</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>nombre</td>
+                                            <td>
+                                                            <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                            <td>
+                                                    <p>Nombre para el usuario.</p>
+
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                                <td>usuario</td>
+                                            <td>
+                                                            <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                            <td>
+                                                    <p>Usuario que tendrá el usuario. Debe ser único.</p>
+
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                                <td>correo</td>
+                                            <td>
+                                                            <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                            <td>
+                                                    <p>Correo electrónico del usuario. Debe ser único.</p>
+
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                                <td>pass</td>
+                                            <td>
+                                                            <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                            <td>
+                                                    <p>Contraseña del usuario.</p>
+
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                                <td>re_pass</td>
+                                            <td>
+                                                            <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                            <td>
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                                <td>fecha_nacimiento</td>
+                                            <td>
+                                                            <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                            <td>
+                                                    <p>Fecha de nacimiento del usuario.</p>
+
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                                <td>direccion</td>
+                                            <td>
+                                                            <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                            <td>
+                                                    <p>Dirección del usuario.</p>
+
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>    <code>literal type</code>
+
+                        </div>
+                            <div class="io-description">
+                                <p>Objeto con estado y respuesta.</p>
+<ul>
+<li>estado: 0 error | 1 correcto.</li>
+<li>respuesta: mensaje.</li>
+</ul>
+
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="registrar_vip"></a>
+                    <span class="name">
+                        <span ><b>registrar_vip</b></span>
+                        <a href="#registrar_vip"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>registrar_vip(usuario_id: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank">string</a>, tarjeta: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank">number</a>, fecha_inicio: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank">string</a>, fecha_termino: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank">string</a>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="357"
+                                    class="link-to-prism">src/app/services/auth.ts:357</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Agrega un nuevo usuario al local storage de usuario VIP.</p>
+<ul>
+<li>estado: 0 error | 1 correcto.</li>
+<li>respuesta: mensaje.</li>
+</ul>
+</div>
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                                <td>Description</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>usuario_id</td>
+                                            <td>
+                                                            <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                            <td>
+                                                    <p>ID del usuario.</p>
+
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                                <td>tarjeta</td>
+                                            <td>
+                                                            <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank" >number</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                            <td>
+                                                    <p>Número de tarjeta.</p>
+
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                                <td>fecha_inicio</td>
+                                            <td>
+                                                            <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                            <td>
+                                                    <p>Fecha de inicio de la suscripción VIP.</p>
+
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                                <td>fecha_termino</td>
+                                            <td>
+                                                            <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                            <td>
+                                                    <p>Fecha de Término de la suscripción VIP.</p>
+
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>    <code>literal type</code>
+
+                        </div>
+                            <div class="io-description">
+                                <p>Objeto con estado y respuesta.</p>
+<ul>
+<li>estado: 0 error | 1 correcto.</li>
+<li>respuesta: mensaje.</li>
+</ul>
+
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+</section>
+            <section data-compodoc="block-properties">
+    
+    <h3 id="inputs">
+        Properties
+    </h3>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="usuarioActual$"></a>
+                    <span class="name">
+                        <span ><b>usuarioActual$</b></span>
+                        <a href="#usuarioActual$"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>    <code>unknown</code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>this.usuarioActualSubject.asObservable()</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="26" class="link-to-prism">src/app/services/auth.ts:26</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="usuarioActualSubject"></a>
+                    <span class="name">
+                            <span class="modifier">Private</span>
+                        <span ><b>usuarioActualSubject</b></span>
+                        <a href="#usuarioActualSubject"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>    <code>unknown</code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>new BehaviorSubject&lt;Usuario | null&gt;(
+        this.cargarSesion()
+    )</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="22" class="link-to-prism">src/app/services/auth.ts:22</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="usuarios"></a>
+                    <span class="name">
+                            <span class="modifier">Private</span>
+                        <span ><b>usuarios</b></span>
+                        <a href="#usuarios"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="../interfaces/Usuario.html" target="_self" >Usuario[]</a></code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>this.cargarUsuarios()</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="19" class="link-to-prism">src/app/services/auth.ts:19</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="usuarios_vip"></a>
+                    <span class="name">
+                            <span class="modifier">Private</span>
+                        <span ><b>usuarios_vip</b></span>
+                        <a href="#usuarios_vip"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>    <code>UsuarioVip[]</code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>this.cargarUsuariosVip()</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="20" class="link-to-prism">src/app/services/auth.ts:20</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+</section>
+
+            <section data-compodoc="block-accessors">
+    <h3 id="accessors">
+        Accessors
+    </h3>
+        <table class="table table-sm table-bordered">
+            <tbody>
+                <tr>
+                    <td class="col-md-4">
+                        <a name="usuarioActual"></a>
+                        <span class="name"><b>usuarioActual</b><a href="#usuarioActual"><span class="icon ion-ios-link"></span></a></span>
+                    </td>
+                </tr>
+
+                <tr>
+                    <td class="col-md-4">
+                        <span class="accessor"><b>get</b><code>usuarioActual()</code></span>
+                    </td>
+                </tr>
+                            <tr>
+                                <td class="col-md-4">
+                                    <div class="io-line">Defined in <a href="" data-line="28" class="link-to-prism">src/app/services/auth.ts:28</a></div>
+                                </td>
+                            </tr>
+
+            </tbody>
+        </table>
+        <table class="table table-sm table-bordered">
+            <tbody>
+                <tr>
+                    <td class="col-md-4">
+                        <a name="logueado"></a>
+                        <span class="name"><b>logueado</b><a href="#logueado"><span class="icon ion-ios-link"></span></a></span>
+                    </td>
+                </tr>
+
+                <tr>
+                    <td class="col-md-4">
+                        <span class="accessor"><b>get</b><code>logueado()</code></span>
+                    </td>
+                </tr>
+                            <tr>
+                                <td class="col-md-4">
+                                    <div class="io-line">Defined in <a href="" data-line="32" class="link-to-prism">src/app/services/auth.ts:32</a></div>
+                                </td>
+                            </tr>
+
+            </tbody>
+        </table>
+        <table class="table table-sm table-bordered">
+            <tbody>
+                <tr>
+                    <td class="col-md-4">
+                        <a name="esVip"></a>
+                        <span class="name"><b>esVip</b><a href="#esVip"><span class="icon ion-ios-link"></span></a></span>
+                    </td>
+                </tr>
+
+                <tr>
+                    <td class="col-md-4">
+                        <span class="accessor"><b>get</b><code>esVip()</code></span>
+                    </td>
+                </tr>
+                            <tr>
+                                <td class="col-md-4">
+                                    <div class="io-line">Defined in <a href="" data-line="36" class="link-to-prism">src/app/services/auth.ts:36</a></div>
+                                </td>
+                            </tr>
+
+            </tbody>
+        </table>
+</section>
+    </div>
+
+
+    <div class="tab-pane fade  tab-source-code" id="source">
+        <pre class="line-numbers compodoc-sourcecode"><code class="language-typescript">import { Injectable } from &#x27;@angular/core&#x27;;
+import { BehaviorSubject } from &#x27;rxjs&#x27;;
+
+import { Usuario, USUARIO_PRUEBA, UsuarioVip, USUARIO_VIP_PRUEBA } from &#x27;../data/usuarios&#x27;;
+
+const CLAVE_USUARIOS &#x3D; &#x27;rottenAppleUsuarios&#x27;;
+const CLAVE_USUARIOS_VIP &#x3D; &#x27;rottenAppleUsuariosVip&#x27;;
+const CLAVE_SESION &#x3D; &#x27;rottenAppleSesion&#x27;
+
+/**
+ * Servicios de autenticación.
+ */
+@Injectable({
+    providedIn: &#x27;root&#x27;
+})
+export class Auth {
+
+    private usuarios: Usuario[] &#x3D; this.cargarUsuarios();
+    private usuarios_vip: UsuarioVip[] &#x3D; this.cargarUsuariosVip();
+
+    private usuarioActualSubject &#x3D; new BehaviorSubject&lt;Usuario | null&gt;(
+        this.cargarSesion()
+    )
+
+    usuarioActual$ &#x3D; this.usuarioActualSubject.asObservable();
+
+    get usuarioActual(): Usuario | null {
+        return this.usuarioActualSubject.value;
+    }
+
+    get logueado(): boolean {
+        return this.usuarioActual !&#x3D;&#x3D; null;
+    }
+
+    get esVip(): boolean {
+        if(!this.logueado) return false;
+        if(this.usuarioActual &amp;&amp; this.usuarioActual.role &#x3D;&#x3D;&#x3D; &#x27;VIP&#x27;) return true;
+        return false;
+    }
+
+    obtenerUsuarios(): Usuario[] {
+        return [...this.usuarios];
+    }
+
+
+    
+    /**
+     * Crea un nuevo usuario. Rol BÁSICO por defecto. 
+     * @param nombre Nombre para el usuario.
+     * @param usuario Usuario que tendrá el usuario. Debe ser único.
+     * @param correo Correo electrónico del usuario. Debe ser único.
+     * @param pass Contraseña del usuario.
+     * @param re_pass 
+     * @param fecha_nacimiento Fecha de nacimiento del usuario.
+     * @param direccion Dirección del usuario.
+     * @returns Objeto con estado y respuesta.
+	 * - estado: 0 error | 1 correcto.
+	 * - respuesta: mensaje.
+     */
+    registrar(nombre: string, usuario: string, correo: string, pass: string, re_pass: string, fecha_nacimiento: string, direccion: string): { estado: number; respuesta: string } {
+        const nombre_limpio &#x3D; nombre.trim();
+        const usuario_limpio &#x3D; usuario.trim().toLowerCase();
+        const correo_limpio &#x3D; correo.trim().toLowerCase();
+        const pass_limpio &#x3D; pass.trim();
+        const re_pass_limpio &#x3D; re_pass.trim();
+        const direccion_limpio &#x3D; direccion.trim();
+
+        const usuarios &#x3D; this.obtenerUsuarios();
+
+        const existeCorreo &#x3D; usuarios.some(
+            u &#x3D;&gt; u.email.toLowerCase() &#x3D;&#x3D;&#x3D; correo_limpio
+        );
+        
+        if(existeCorreo) {
+            return {
+                estado: 0,
+                respuesta: &#x27;Ya existe una cuenta con ese correo&#x27;,
+            }
+        }
+
+        const existeUsuario &#x3D; usuarios.some(
+            u &#x3D;&gt; u.username.toLowerCase() &#x3D;&#x3D;&#x3D; usuario_limpio
+        );
+        
+        if(existeUsuario) {
+            return {
+                estado: 0,
+                respuesta: &#x27;Ya existe una cuenta con ese usuario&#x27;,
+            }
+        }
+        
+        const nuevoUsuario: Usuario &#x3D; {
+            id: crypto.randomUUID(),
+            name: nombre_limpio,
+            username: usuario_limpio,
+            email: correo_limpio,
+            pass: pass_limpio,
+            birthdate: new Date(fecha_nacimiento),
+            address: direccion_limpio,
+            role: &#x27;BÁSICO&#x27;
+        }
+
+        this.usuarios &#x3D; [...this.usuarios, nuevoUsuario];
+        this.guardarUsuarios();
+
+        return {
+            estado: 1,
+            respuesta: &#x27;Usuario creado correctamente&#x27;,
+        };
+    }
+
+
+    /**
+     * Guarda una sesión para el usuario siempre y cuando el correo y la contraseña coincidan con los datos del usuario.
+     * Actualiza el rol del usuario si corresponde.
+     * @param correo Correo electrónico del usuario.
+     * @param pass Contraseña del usuario.
+     * @returns Objeto con estado y respuesta.
+	 * - estado: 0 error | 1 correcto.
+	 * - respuesta: mensaje.
+     */
+    login(correo: string, pass: string): { estado: number, respuesta: string } {
+        const correo_limpio &#x3D; correo.trim().toLowerCase();
+        const pass_limpio &#x3D; pass.trim();
+
+        const usuarios &#x3D; this.obtenerUsuarios()
+
+        const usuarioEncontrado &#x3D; usuarios.find(
+            u &#x3D;&gt; 
+                u.email.toLowerCase() &#x3D;&#x3D;&#x3D; correo_limpio &amp;&amp;
+                u.pass &#x3D;&#x3D;&#x3D; pass_limpio
+        );
+
+        if(!usuarioEncontrado) {
+            return {
+                estado: 0,
+                respuesta: &#x27;Correo o clave incorrecta&#x27;
+            }
+        }
+
+        // revisar si es vip vigente
+        const es_vip &#x3D; this.esUsuarioVip(usuarioEncontrado.id);
+        const rol &#x3D; usuarioEncontrado.role;
+        if(es_vip &amp;&amp; rol !&#x3D;&#x3D;&#x27;VIP&#x27;) {
+            this.actualizarUsuario(usuarioEncontrado.id,null,null,null,null,null,null,&#x27;VIP&#x27;);
+        }
+        if(!es_vip &amp;&amp; rol !&#x3D;&#x3D;&#x27;BÁSICO&#x27;) {
+            this.actualizarUsuario(usuarioEncontrado.id,null,null,null,null,null,null,&#x27;BÁSICO&#x27;);
+        }
+
+
+        this.guardarSesion(usuarioEncontrado);
+
+        return {
+            estado: 1,
+            respuesta: &#x27;Inicio sesión correcto&#x27;
+        }
+    }
+
+
+
+    /**
+     * Retorna un bool que indica si el usuario es VIP o no.
+     * Revisa si existe en usuarios_vip y su fecha de término.
+     * @param usuario_id ID del usuario.
+     * @returns boolean que indica si es o no un usuario VIP.
+     */
+    private esUsuarioVip(usuario_id:string): boolean {
+
+        const vipEncontrado &#x3D; this.usuarios_vip.find(
+            vip &#x3D;&gt; vip.usuario_id &#x3D;&#x3D;&#x3D; usuario_id
+        )
+
+        if(vipEncontrado) {
+            // revisar fecha de término
+            const fecha_actual &#x3D; new Date();
+            const fecha_termino &#x3D; new Date(vipEncontrado.end_date);
+
+            if(fecha_termino.setHours(0,0,0,0) &gt; fecha_actual.setHours(0,0,0,0)) {
+                return true;
+            }
+        }
+        
+        return false;
+    }
+
+
+    /**
+     * Elimina sesión del session storage.
+     */
+    logout(): void {
+        sessionStorage.removeItem(CLAVE_SESION);
+        this.usuarioActualSubject.next(null);
+    }
+
+    private cargarSesion(): Usuario | null {
+        const sesionGuardada &#x3D; sessionStorage.getItem(CLAVE_SESION);
+
+        if(!sesionGuardada) {
+            return null;
+        }
+
+        try{
+            return JSON.parse(sesionGuardada) as Usuario;
+        } catch {
+            sessionStorage.removeItem(CLAVE_SESION);
+            return null;
+        }
+    }
+
+
+    /**
+     * Guarda un objeto usuario en el session storage.
+     * @param usuario Objeto usuario.
+     */
+    guardarSesion(usuario: Usuario): void {
+        sessionStorage.setItem(CLAVE_SESION, JSON.stringify(usuario));
+        this.usuarioActualSubject.next(usuario);
+    }
+
+    private cargarUsuarios(): Usuario[] {
+        const usuariosGuardados &#x3D; localStorage.getItem(CLAVE_USUARIOS);
+
+        if(!usuariosGuardados) {
+            localStorage.setItem(CLAVE_USUARIOS, JSON.stringify(USUARIO_PRUEBA));
+            return USUARIO_PRUEBA;
+        }
+
+        try {
+            return JSON.parse(usuariosGuardados) as Usuario[];
+        } catch {
+            localStorage.setItem(CLAVE_USUARIOS, JSON.stringify(USUARIO_PRUEBA));
+            return USUARIO_PRUEBA;
+        }
+    }
+
+    private cargarUsuariosVip(): UsuarioVip[] {
+        const vipGuardados &#x3D; localStorage.getItem(CLAVE_USUARIOS_VIP);
+
+        if(!vipGuardados) {
+            localStorage.setItem(CLAVE_USUARIOS_VIP, JSON.stringify(USUARIO_VIP_PRUEBA));
+            return USUARIO_VIP_PRUEBA;
+        }
+
+        try {
+            return JSON.parse(vipGuardados) as UsuarioVip[];
+        } catch {
+            localStorage.setItem(CLAVE_USUARIOS_VIP, JSON.stringify(USUARIO_VIP_PRUEBA));
+            return USUARIO_VIP_PRUEBA;
+        }
+    }
+
+    private guardarUsuarios(): void {
+        localStorage.setItem(CLAVE_USUARIOS, JSON.stringify(this.usuarios));
+    }
+
+    private guardarUsuariosVip(): void {
+        localStorage.setItem(CLAVE_USUARIOS_VIP, JSON.stringify(this.usuarios_vip));
+    }
+
+
+
+    /**
+     * Permite acualizar los datos de un usuario.
+     * @param id ID del usuario. Obligatorio.
+     * @param nombre Nombre del usuario. Opcional.
+     * @param usuario Usuario del usario. Opcional.
+     * @param correo Correo electrónico del usuario. Opcional.
+     * @param pass Contraseña del usuario. Opcional.
+     * @param fecha_nacimiento Fecha de nacimiento del usuario. Opcional.
+     * @param direccion Dirección del usuario. Opcional.
+     * @param rol Rol para el usuario. Opcional.
+     * @returns Objeto con estado y respuesta.
+	 * - estado: 0 error | 1 correcto.
+	 * - respuesta: mensaje.
+     */
+    actualizarUsuario(
+        id: string,
+        nombre: string | null,
+        usuario: string | null,
+        correo: string | null,
+        pass: string | null,
+        fecha_nacimiento: string | null,
+        direccion: string | null,
+        rol: string | null
+    ): { estado: number; respuesta: string } {
+
+        const usuarios &#x3D; this.obtenerUsuarios()
+
+        const usuarioEncontrado &#x3D; usuarios.find(u &#x3D;&gt; u.id &#x3D;&#x3D;&#x3D; id);
+        if(!usuarioEncontrado) {
+            return {
+                estado: 0,
+                respuesta: &#x27;No se encontró usuario&#x27;,
+            }
+        }
+
+        if(correo) {
+            const existeCorreo &#x3D; usuarios.some(
+                u &#x3D;&gt; u.email.toLowerCase() &#x3D;&#x3D;&#x3D; correo.trim().toLowerCase()
+            );
+            
+            if(existeCorreo) {
+                return {
+                    estado: 0,
+                    respuesta: &#x27;Ya existe una cuenta con ese correo&#x27;
+                }
+            }
+        }
+
+        if(usuario) {
+            const existeUsuario &#x3D; usuarios.some(
+                u &#x3D;&gt; u.username.toLowerCase() &#x3D;&#x3D;&#x3D; usuario.trim().toLowerCase()
+            );
+            
+            if(existeUsuario) {
+                return {
+                    estado: 0,
+                    respuesta: &#x27;Ya existe una cuenta con ese usuario&#x27;,
+                }
+            }
+        }
+        
+        if(nombre)           usuarioEncontrado.name      &#x3D; nombre.trim();
+        if(usuario)          usuarioEncontrado.username  &#x3D; usuario.trim();
+        if(correo)           usuarioEncontrado.email     &#x3D; correo.trim();
+        if(pass)             usuarioEncontrado.pass      &#x3D; pass.trim();
+        if(fecha_nacimiento) usuarioEncontrado.birthdate &#x3D; new Date(fecha_nacimiento);
+        if(direccion)        usuarioEncontrado.address   &#x3D; direccion.trim();
+        if(rol)              usuarioEncontrado.role      &#x3D; rol.trim();
+
+        this.guardarUsuarios();
+        
+        if(this.logueado) {
+            this.guardarSesion(usuarioEncontrado);
+        }
+
+        return {
+            estado: 1,
+            respuesta: &#x27;Usuario actualizado correctamente&#x27;,
+        };
+    }
+
+
+
+    /**
+     * Agrega un nuevo usuario al local storage de usuario VIP.
+     * @param usuario_id ID del usuario.
+     * @param tarjeta Número de tarjeta.
+     * @param fecha_inicio Fecha de inicio de la suscripción VIP.
+     * @param fecha_termino Fecha de Término de la suscripción VIP.
+     * @returns Objeto con estado y respuesta.
+	 * - estado: 0 error | 1 correcto.
+	 * - respuesta: mensaje.
+     */
+    registrar_vip(usuario_id: string, tarjeta: number, fecha_inicio: string, fecha_termino: string): { estado: number; respuesta: string } {
+        
+        const usuarios_vip &#x3D; this.usuarios_vip;
+        const usuarios &#x3D; this.usuarios;
+
+        const usuarioEncontrado &#x3D; usuarios.find(
+            u &#x3D;&gt; u.id &#x3D;&#x3D;&#x3D; usuario_id
+        );
+
+        if(!usuarioEncontrado) {
+            return {
+                estado: 0,
+                respuesta: &#x27;Usuario no encontrado&#x27;
+            }
+        }
+
+        const es_vip &#x3D; this.esUsuarioVip(usuario_id);
+        
+        if(es_vip) {
+            return {
+                estado: 0,
+                respuesta: &#x27;Ya es usuario vip&#x27;,
+            }
+        }
+        
+        const nuevoUsuarioVip: UsuarioVip &#x3D; {
+            id: crypto.randomUUID(),
+            usuario_id: usuario_id,
+            card_number: tarjeta,
+            start_date: new Date(fecha_inicio),
+            end_date: new Date(fecha_termino)
+        }
+
+        this.usuarios_vip &#x3D; [...this.usuarios_vip, nuevoUsuarioVip];
+        this.guardarUsuariosVip();
+
+
+        const rol &#x3D; usuarioEncontrado.role;
+        if(rol !&#x3D;&#x3D;&#x27;VIP&#x27;) {
+            this.actualizarUsuario(usuario_id,null,null,null,null,null,null,&#x27;VIP&#x27;);
+        }
+
+        return {
+            estado: 1,
+            respuesta: &#x27;Usuario vip creado correctamente&#x27;,
+        };
+    }
+
+
+
+    /**
+     * Permite actualizar los datos de un usuario VIP en el local storage de usuarios_vip.
+     * @param usuario_id ID del usuario. Obligatorio.
+     * @param tarjeta Número de tarjeta. Opcional.
+     * @param fecha_inicio Fecha de inicio de la suscripción VIP. Opcional.
+     * @param fecha_termino Fecha de término de la suscripcipon VIP. Opcional.
+     * @returns Objeto con estado y respuesta.
+	 * - estado: 0 error | 1 correcto.
+	 * - respuesta: mensaje.
+     */
+    actualizarUsuarioVip(
+        usuario_id: string,
+        tarjeta: number | null,
+        fecha_inicio: Date | null,
+        fecha_termino: Date | null
+    ): { estado: number; respuesta: string } {
+
+        const usuarios_vip &#x3D; this.usuarios_vip;
+
+        const vipEncontrado &#x3D; usuarios_vip.find(vip &#x3D;&gt; vip.usuario_id &#x3D;&#x3D;&#x3D; usuario_id);
+        if(!vipEncontrado) {
+            return {
+                estado: 0,
+                respuesta: &#x27;No se encontró usuario vip&#x27;,
+            }
+        }
+
+        if(tarjeta)         vipEncontrado.card_number &#x3D; tarjeta;
+        if(fecha_inicio)    vipEncontrado.start_date  &#x3D; fecha_inicio;
+        if(fecha_termino)   vipEncontrado.end_date    &#x3D; fecha_termino;
+
+        this.usuarios_vip &#x3D; [...this.usuarios_vip, vipEncontrado];
+        this.guardarUsuariosVip();
+
+        return {
+            estado: 1,
+            respuesta: &#x27;Usuario vip actualizado correctamente&#x27;,
+        };
+    }
+
+
+
+    /**
+     * Premite obtener el ID de un usuario por su correo.
+     * @param correo Correo electrónico del usuario.
+     * @returns ID del usuario, puede ser nulo.
+     */
+    obtenerUsuarioId(correo:string): string | null {
+        const correo_limpio &#x3D; correo.trim().toLowerCase();
+        const usuarios &#x3D; this.obtenerUsuarios();
+        
+        const usuarioEncontrado &#x3D; usuarios.find(
+            u &#x3D;&gt; u.email.toLowerCase() &#x3D;&#x3D;&#x3D; correo_limpio
+        );
+        if(usuarioEncontrado) {
+            return usuarioEncontrado.id;
+        }
+        return null;
+    }
+}
+</code></pre>
+    </div>
+
+</div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+                   </div><div class="search-results">
+    <div class="has-results">
+        <h1 class="search-results-title"><span class='search-results-count'></span> results matching "<span class='search-query'></span>"</h1>
+        <ul class="search-results-list"></ul>
+    </div>
+    <div class="no-results">
+        <h1 class="search-results-title">No results matching "<span class='search-query'></span>"</h1>
+    </div>
+</div>
+</div>
+               <!-- END CONTENT -->
+           </div>
+       </div>
+
+          <label class="dark-mode-switch">
+               <input type="checkbox">
+               <span class="slider">
+                    <svg class="slider-icon" viewBox="0 0 24 24" fill="none" height="20" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" width="20" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"></path>
+                    </svg>
+               </span>
+          </label>
+
+       <script>
+            var COMPODOC_CURRENT_PAGE_DEPTH = 1;
+            var COMPODOC_CURRENT_PAGE_CONTEXT = 'injectable';
+            var COMPODOC_CURRENT_PAGE_URL = 'Auth.html';
+            var MAX_SEARCH_RESULTS = 15;
+       </script>
+
+       <script>
+               $darkModeToggleSwitchers = document.querySelectorAll('.dark-mode-switch input');
+               checkToggle(darkModeState);
+               if ($darkModeToggleSwitchers.length > 0) {
+                    for (var i = 0; i < $darkModeToggleSwitchers.length; i++) {
+                         $darkModeToggleSwitchers[i].addEventListener('change', function (event) {
+                              darkModeState = !darkModeState;
+                              toggleDarkMode(darkModeState);
+                         });
+                    }
+               }
+          </script>
+
+       <script src="../js/libs/custom-elements.min.js"></script>
+       <script src="../js/libs/lit-html.js"></script>
+
+       <script src="../js/menu-wc.js" defer></script>
+       <script nomodule src="../js/menu-wc_es5.js" defer></script>
+
+       <script src="../js/libs/bootstrap-native.js"></script>
+
+       <script src="../js/libs/es6-shim.min.js"></script>
+       <script src="../js/libs/EventDispatcher.js"></script>
+       <script src="../js/libs/promise.min.js"></script>
+
+       <script src="../js/compodoc.js"></script>
+
+       <script src="../js/tabs.js"></script>
+       <script src="../js/menu.js"></script>
+       <script src="../js/libs/clipboard.min.js"></script>
+       <script src="../js/libs/prism.js"></script>
+       <script src="../js/sourceCode.js"></script>
+          <script src="../js/search/search.js"></script>
+          <script src="../js/search/lunr.min.js"></script>
+          <script src="../js/search/search-lunr.js"></script>
+          <script src="../js/search/search_index.js"></script>
+       <script src="../js/lazy-load-graphs.js"></script>
+
+
+    </body>
+</html>
